@@ -4,6 +4,20 @@ Todas as alterações realizadas durante a transformação do projeto inicial (*
 
 ---
 
+## [1.3.0] — 2026-12-04
+
+### Bíblia Sagrada Ave Maria Interativa (Liturgia Diária)
+- **`img/home/biblia-ave-maria-capa.jpg`** *(adicionado)*:
+  - Salva a capa da Bíblia Sagrada Ave Maria (Edição de Estudos) com margens brancas recortadas para encadernação 3D sem bordas externas.
+- **`css/style.css`** *(atualizado)*:
+  - Criados os estilos completos da Bíblia interativa em 3D: estado fechado com capa de couro, bloco de folhas laterais e efeito de abertura (`rotateY`); estado aberto fiel à Bíblia Ave Maria com encadernação em couro marrom, dois fitilhos marcadores (vermelho e azul mariano), páginas duplas em papel creme com sombra côncava na dobra central, números de versículos sobrescritos, notas litúrgicas de rodapé, abas laterais recortadas e folha 3D animada para virada de página.
+- **`js/liturgia-service.js`** *(atualizado)*:
+  - Integrado o controlador interativo da Bíblia (`openBible`, `closeBible`, `selectBibleReading`, `nextBiblePage`, `prevBiblePage` e `buildBibleSpreads`) alimentado diretamente pelos dados reais da API Liturgia Diária v3, balanceando automaticamente cada leitura (1ª Leitura, Salmo, 2ª Leitura quando houver e Evangelho) nas páginas esquerda e direita.
+- **`index.html`** *(atualizado)*:
+  - Substituído o cartão estático de `#liturgia-diaria` pela Bíblia Ave Maria interativa, iniciando fechada e abrindo com transição suave ao clicar na capa ou no botão **Abrir a Bíblia**.
+
+---
+
 ## [1.2.7] — 2026-12-02
 
 ### Inserção das Imagens Definitivas — Lote 3 (Mistérios Gozosos)
