@@ -13,51 +13,19 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../js/tailwind-config.js"></script>
 </head>
-<body class="bg-surface font-body-md text-on-surface antialiased overflow-x-hidden">
-  <!-- HEADER -->
-  <header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.03)]">
-    <div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-gutter">
-      <a class="flex items-center gap-3 group" href="../index.html">
-        <img alt="Escudo ORANTIBUS" class="h-10 w-auto object-contain" src="../img/escudo-orantibus.svg" />
-        <div class="flex flex-col">
-          <span class="brand-wordmark text-[20px] text-primary">ORANTIBUS</span>
-          <span class="brand-subtitle text-secondary uppercase mt-0.5">Portal Litúrgico</span>
-        </div>
+<body class="bg-primary font-body-md text-on-surface antialiased overflow-hidden">
+  <!-- PALCO IMERSIVO DO SANTO TERÇO (TELA CHEIA 100%) -->
+  <main class="w-full h-screen min-h-[600px] bg-primary relative overflow-hidden">
+    <section aria-label="Contemplação do Santo Terço" class="relative w-full h-full overflow-hidden bg-primary select-none">
+      <!-- Botão discreto para voltar à página inicial -->
+      <a aria-label="Voltar para a página inicial" class="absolute top-4 left-4 z-30 w-10 h-10 rounded-full bg-primary/65 hover:bg-primary/90 backdrop-blur-md text-white border border-white/20 shadow-lg flex items-center justify-center transition-all hover:scale-105" href="../index.html" title="Voltar para o Início">
+        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-5.5a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1V21h4a1 1 0 0 0 1-1V9.5" />
+        </svg>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-semibold">
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../index.html">Início</a>
-        <a aria-current="page" class="transition-colors text-primary font-semibold" href="terco-mariano.html">Terço Mariano</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="terco-misericordia.html">Divina Misericórdia</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../index.html#galeria-santos">Santos</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../index.html#liturgia-diaria">Liturgia &amp; Leituras</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="sobre.html">Sobre</a>
-      </nav>
-
-      <div class="flex items-center gap-space-sm">
-        <a class="hidden sm:inline-flex items-center px-space-sm py-1.5 bg-surface-container-low hover:bg-surface-container rounded-DEFAULT text-primary transition-colors font-label-caps text-label-caps uppercase tracking-wider" href="terco-mariano.html" id="header-group-pill" title="Escolher outro grupo de mistérios">Mistérios Gozosos</a>
-        <button aria-label="Abrir menu de navegação" aria-expanded="false" class="lg:hidden w-9 h-9 rounded-DEFAULT bg-surface-container-low text-primary flex items-center justify-center hover:bg-surface-container transition-colors" id="mobile-menu-toggle" type="button">
-          <span class="font-label-caps text-sm font-bold leading-none">I</span>
-        </button>
-      </div>
-    </div>
-    <div class="hidden lg:hidden bg-surface-container-lowest border-t border-surface-container px-margin py-space-md" id="mobile-menu-panel">
-      <nav class="flex flex-col gap-space-sm">
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary py-1" href="../index.html">Início</a>
-        <a aria-current="page" class="font-label-md text-label-md text-primary font-semibold py-1" href="terco-mariano.html">Terço Mariano</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary py-1" href="terco-misericordia.html">Divina Misericórdia</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary py-1" href="../index.html#galeria-santos">Santos</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary py-1" href="../index.html#liturgia-diaria">Liturgia &amp; Leituras</a>
-        <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary py-1" href="sobre.html">Sobre</a>
-      </nav>
-    </div>
-    <div class="h-[1.5px] w-full bg-gradient-to-r from-transparent via-secondary/40 to-transparent"></div>
-  </header>
-
-  <!-- PALCO IMERSIVO DO SANTO TERÇO (~90% DA TELA) -->
-  <main class="w-full pt-20 h-screen min-h-[600px] bg-primary relative overflow-hidden">
-    <section aria-label="Contemplação do Santo Terço" class="relative w-full h-full overflow-hidden bg-primary select-none">
-      <!-- Arte Sacra em Tela Cheia (90% da viewport abaixo do header) -->
+      <!-- Arte Sacra em Tela Cheia (100% da viewport) -->
       <img alt="Arte Sacra do Santo Terço" class="hidden absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500" id="mystery-artwork" src="" />
       <!-- Marcador descritivo exibido apenas quando a imagem do mistério ainda não foi inserida -->
       <div class="absolute inset-0 w-full h-full bg-primary flex items-center justify-center p-8 text-center" id="mystery-artwork-placeholder">
@@ -101,10 +69,10 @@
     </section>
 
     <!-- BACKDROP SUAVE DO ASIDE (oculto por padrão) -->
-    <div class="fixed inset-0 top-20 z-30 bg-primary/35 backdrop-blur-[1px] opacity-0 pointer-events-none transition-opacity duration-300" id="prayer-aside-backdrop" onclick="togglePrayerAside(false)"></div>
+    <div class="fixed inset-0 z-30 bg-primary/35 backdrop-blur-[1px] opacity-0 pointer-events-none transition-opacity duration-300" id="prayer-aside-backdrop" onclick="togglePrayerAside(false)"></div>
 
     <!-- ASIDE LATERAL EXPANSÍVEL: ORAÇÃO ESCRITA (FECHADO POR PADRÃO) -->
-    <aside aria-hidden="true" aria-label="Oração escrita e guia do Santo Terço" class="fixed top-20 right-0 bottom-0 z-40 w-full max-w-md bg-surface-container-lowest shadow-2xl border-l border-surface-container flex flex-col translate-x-full pointer-events-none transition-transform duration-300 ease-out" id="prayer-aside">
+    <aside aria-hidden="true" aria-label="Oração escrita e guia do Santo Terço" class="fixed top-0 right-0 bottom-0 z-40 w-full max-w-md bg-surface-container-lowest shadow-2xl border-l border-surface-container flex flex-col translate-x-full pointer-events-none transition-transform duration-300 ease-out" id="prayer-aside">
       <!-- Cabeçalho do Aside -->
       <div class="px-6 py-5 border-b border-surface-container flex items-start justify-between gap-4 bg-surface-container-low/60">
         <div>
