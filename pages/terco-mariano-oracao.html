@@ -153,6 +153,50 @@
         <span class="font-label-caps text-[10px] uppercase tracking-wider text-outline">Setas do teclado para avançar</span>
       </div>
     </aside>
+
+    <!-- MODAL DE CONCLUSÃO DO SANTO TERÇO -->
+    <div aria-labelledby="rosary-complete-title" aria-modal="true" class="fixed inset-0 z-50 bg-primary/70 backdrop-blur-sm hidden items-center justify-center p-space-md" id="rosary-complete-modal" onclick="if(event.target===this)closeCompletionModal()" role="dialog">
+      <div class="bg-surface-container-lowest max-w-lg w-full rounded-xl shadow-2xl overflow-hidden flex flex-col border border-surface-container">
+        <div class="bg-primary text-on-primary p-space-lg flex items-start justify-between gap-4">
+          <div>
+            <span class="font-label-caps text-label-caps text-secondary-fixed uppercase tracking-widest block mb-1" id="rosary-complete-subtitle">Sanctissimum Rosarium</span>
+            <h2 class="font-headline-lg text-headline-lg-mobile sm:text-3xl text-on-primary leading-tight" id="rosary-complete-title">Santo Terço Concluído</h2>
+          </div>
+          <button aria-label="Fechar aviso de conclusão" class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-surface-variant hover:text-primary transition-colors shrink-0" onclick="closeCompletionModal()" type="button">
+            <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-space-lg space-y-space-md">
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Você concluiu a contemplação dos <strong class="text-primary font-semibold" id="rosary-complete-group">Mistérios Gozosos</strong>. Que a paz de Cristo e a intercessão materna da Virgem Maria permaneçam em seu coração.
+          </p>
+
+          <div class="p-space-md bg-surface-container rounded-DEFAULT border-l-2 border-secondary">
+            <span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest block mb-1">Ação de Graças</span>
+            <p class="font-quote-sacred text-lg text-primary italic leading-relaxed">
+              “Nossa Senhora do Rosário, rogai por nós. Bendito seja Deus em seus anjos e em seus santos. Amém.”
+            </p>
+          </div>
+        </div>
+
+        <div class="p-space-md bg-surface-container-low border-t border-surface-container flex flex-wrap items-center justify-between gap-space-sm">
+          <button class="px-space-md py-space-sm bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md rounded-DEFAULT transition-colors" onclick="restartRosary()" type="button">
+            Rezar Novamente
+          </button>
+          <div class="flex flex-wrap items-center gap-space-sm">
+            <a class="px-space-md py-space-sm bg-surface-container-lowest hover:bg-surface-container text-primary border border-outline-variant/40 font-label-md text-label-md rounded-DEFAULT transition-colors" href="terco-mariano.html">
+              Outros Mistérios
+            </a>
+            <a class="px-space-md py-space-sm bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-DEFAULT shadow transition-colors" href="../index.html">
+              Voltar ao Início
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <script src="../js/shared.js"></script>
