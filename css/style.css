@@ -403,7 +403,7 @@
   transform: translateX(3px) rotate(-11deg);
 }
 
-/* Bloco de páginas abertas com espessura de folhas nas bordas externas */
+/* Bloco de páginas abertas com proporção paisagem clássica de Bíblia aberta */
 .bible-paper-spread {
   position: relative;
   display: grid;
@@ -423,56 +423,63 @@
 @media (min-width: 1024px) {
   .bible-paper-spread {
     grid-template-columns: 1fr 1fr;
-    min-height: 550px;
+    height: 530px;
   }
 }
 
-/* Página esquerda e direita com sombreamento côncavo na dobra central */
+/* Página esquerda e direita com papel creme liso e sombreamento côncavo apenas na dobra central */
 .bible-page {
   position: relative;
-  padding: 24px 26px 22px 26px;
+  padding: 20px 24px 18px 24px;
   background-color: #fbf5e6;
-  background-image: radial-gradient(rgba(140, 105, 58, 0.04) 1px, transparent 0);
-  background-size: 16px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-height: 0;
+}
+
+.bible-page-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 @media (min-width: 1024px) {
   .bible-page-left {
-    padding: 28px 34px 24px 36px;
+    padding: 22px 28px 18px 30px;
     background-image:
       linear-gradient(
         to left,
-        rgba(64, 38, 14, 0.20) 0%,
-        rgba(64, 38, 14, 0.08) 12px,
-        rgba(64, 38, 14, 0.02) 28px,
-        transparent 46px
+        rgba(64, 38, 14, 0.18) 0%,
+        rgba(64, 38, 14, 0.07) 14px,
+        rgba(64, 38, 14, 0.02) 32px,
+        transparent 54px
       ),
       linear-gradient(
         to right,
-        rgba(140, 106, 56, 0.14) 0%,
+        rgba(140, 106, 56, 0.12) 0%,
         transparent 16px
       );
+    background-repeat: no-repeat;
     border-right: 1px solid rgba(92, 62, 28, 0.18);
   }
 
   .bible-page-right {
-    padding: 28px 36px 24px 34px;
+    padding: 22px 30px 18px 28px;
     background-image:
       linear-gradient(
         to right,
-        rgba(64, 38, 14, 0.22) 0%,
-        rgba(64, 38, 14, 0.08) 14px,
-        rgba(64, 38, 14, 0.02) 30px,
-        transparent 48px
+        rgba(64, 38, 14, 0.20) 0%,
+        rgba(64, 38, 14, 0.07) 16px,
+        rgba(64, 38, 14, 0.02) 34px,
+        transparent 56px
       ),
       linear-gradient(
         to left,
-        rgba(140, 106, 56, 0.14) 0%,
+        rgba(140, 106, 56, 0.12) 0%,
         transparent 16px
       );
+    background-repeat: no-repeat;
   }
 }
 
@@ -487,11 +494,11 @@
   line-height: 0;
 }
 
-/* Texto bíblico serifado editorial */
+/* Texto bíblico serifado editorial proporcional ao livro aberto */
 .bible-scripture-text {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 17.5px;
-  line-height: 1.66;
+  font-size: 15.5px;
+  line-height: 1.54;
   color: #261d14;
   text-align: justify;
   hyphens: auto;
@@ -499,12 +506,12 @@
 
 /* Nota litúrgica / Coleta no rodapé (estilo notas de estudo da Bíblia Ave Maria) */
 .bible-study-note {
-  margin-top: 18px;
-  padding-top: 12px;
+  margin-top: 14px;
+  padding-top: 10px;
   border-top: 1px solid rgba(118, 90, 24, 0.28);
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 14.5px;
-  line-height: 1.5;
+  font-size: 13.5px;
+  line-height: 1.44;
   color: #4b3d2e;
 }
 
