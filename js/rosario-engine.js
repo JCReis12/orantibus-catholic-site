@@ -473,16 +473,41 @@ window.OrantibusRosaryEngine = (function () {
       }
     }
 
+    let isCompletionOpen = false;
+
+    function openCompletionModal() {
+      const modal = document.getElementById("rosary-complete-modal");
+      if (!modal) return;
+      if (isAsideOpen) togglePrayerAside(false);
+      setText("rosary-complete-group", groupData.name);
+      if (groupData.latinSubtitle) {
+        setText("rosary-complete-subtitle", groupData.latinSubtitle);
+      }
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      isCompletionOpen = true;
+    }
+
+    function closeCompletionModal() {
+      const modal = document.getElementById("rosary-complete-modal");
+      if (!modal) return;
+      modal.classList.remove("flex");
+      modal.classList.add("hidden");
+      isCompletionOpen = false;
+    }
+
+    function restartRosary() {
+      closeCompletionModal();
+      currentStepIndex = 0;
+      render();
+    }
+
     function advanceBead() {
       if (currentStepIndex < sequence.length - 1) {
         currentStepIndex++;
         render();
       } else {
-        if (window.OrantibusShared) {
-          window.OrantibusShared.showToast("Santo Terço concluído! Que Nossa Senhora interceda por vós.");
-        }
-        currentStepIndex = 0;
-        render();
+        openCompletionModal();
       }
     }
 
@@ -548,14 +573,23 @@ window.OrantibusRosaryEngine = (function () {
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
+      if (e.key === "Escape") {
+        if (isCompletionOpen) {
+          closeCompletionModal();
+        } else if (isAsideOpen) {
+          togglePrayerAside(false);
+        }
+        return;
+      }
+
+      if (isCompletionOpen) return;
+
       if (e.key === "ArrowRight") {
         e.preventDefault();
         advanceBead();
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         prevBead();
-      } else if (e.key === "Escape" && isAsideOpen) {
-        togglePrayerAside(false);
       } else if (e.key === "o" || e.key === "O") {
         togglePrayerAside();
       }
@@ -568,6 +602,9 @@ window.OrantibusRosaryEngine = (function () {
     window.jumpToStage = jumpToStage;
     window.togglePrayerAside = togglePrayerAside;
     window.toggleLanguage = toggleLanguage;
+    window.openCompletionModal = openCompletionModal;
+    window.closeCompletionModal = closeCompletionModal;
+    window.restartRosary = restartRosary;
 
     updateAsideVisibility();
     render();
