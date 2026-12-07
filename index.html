@@ -436,13 +436,43 @@
 
       <!-- SECTION 4: LITURGIA DIÁRIA — BÍBLIA SAGRADA AVE MARIA INTERATIVA -->
       <section class="w-full py-space-xl bg-surface-container-low" id="liturgia-diaria">
-        <div class="max-w-6xl mx-auto px-margin bible-stage">
+        <div class="max-w-7xl mx-auto px-margin bible-stage">
 
-          <!-- ESTADO 1: BÍBLIA AVE MARIA FECHADA (Inicial) -->
-          <div class="bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden transition-all duration-500" id="bible-closed-view">
-            <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
-              <!-- Coluna da Bíblia Ave Maria Fechada em 3D -->
-              <div class="lg:col-span-5 bg-gradient-to-br from-surface-container-low via-surface to-surface-container/60 py-10 px-6 flex flex-col items-center justify-center relative">
+          <!-- Barra Superior Unificada (centralizada com a largura total da seção) -->
+          <div class="max-w-[1160px] mx-auto flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span class="inline-flex items-center px-3 py-1 bg-surface-container-lowest rounded-DEFAULT shadow-sm font-label-caps text-label-caps text-secondary uppercase tracking-widest">Bíblia Sagrada Ave Maria</span>
+              <span class="font-label-md text-label-md text-primary font-semibold" id="liturgy-date-label">Liturgia Diária</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant italic" id="bible-open-meta"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-surface-container-lowest hover:bg-surface-container text-primary rounded-DEFAULT shadow-sm font-label-md text-xs transition-colors" onclick="shareDailyVerse()" type="button">
+                <span>Compartilhar</span>
+              </button>
+              <button class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-DEFAULT shadow-sm font-label-md text-xs font-semibold transition-colors" id="bible-toggle-open-btn" onclick="toggleBibleOpen()" type="button">
+                <span id="bible-toggle-open-label">Abrir Bíblia</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Grade Principal Unificada e Centralizada: Índice Lateral + Bíblia Proporcional -->
+          <div class="max-w-[1160px] mx-auto flex flex-col lg:flex-row items-start justify-center gap-6">
+            <!-- Seleção Lateral de Leituras (sempre visível ao lado da Bíblia) -->
+            <aside aria-label="Índice de leituras do dia" class="w-full lg:w-56 shrink-0 flex flex-col gap-3">
+              <div class="bg-surface-container-lowest/90 rounded-lg p-4 shadow-sm border border-outline-variant/20">
+                <span class="font-label-caps text-[10px] text-secondary uppercase tracking-[0.2em] block mb-3">Leituras de Hoje</span>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2" id="bible-lateral-tabs"></div>
+                <p class="hidden lg:block mt-4 pt-3 border-t border-surface-container font-body-sm text-xs text-outline leading-relaxed" id="bible-lateral-hint">
+                  Clique na Bíblia ou selecione uma leitura acima para abrir e virar as folhas.
+                </p>
+              </div>
+            </aside>
+
+            <!-- Palco da Bíblia (proporção larga de livro aberto, centralizado) -->
+            <div class="w-full lg:flex-1 max-w-[910px] mx-auto">
+
+              <!-- ESTADO 1: BÍBLIA AVE MARIA FECHADA (Centralizada, sem texto ao lado) -->
+              <div class="flex flex-col items-center justify-center py-6 sm:py-8 min-h-[480px] transition-all duration-500" id="bible-closed-view">
                 <div
                   aria-label="Abrir a Bíblia Sagrada Ave Maria"
                   class="bible-closed-book"
@@ -459,92 +489,21 @@
                     <img alt="Bíblia Sagrada Ave Maria — Edição de Estudos" class="w-full h-full object-cover" src="img/home/biblia-ave-maria-capa.jpg" />
                   </div>
                 </div>
-                <span class="mt-6 font-label-caps text-[10px] text-secondary uppercase tracking-[0.22em]">Clique na Bíblia para abrir</span>
-              </div>
 
-              <!-- Coluna Editorial da Liturgia do Dia -->
-              <div class="lg:col-span-7 p-space-lg lg:p-12 flex flex-col justify-between">
-                <div>
-                  <div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-md">
-                    <div class="inline-flex items-center gap-space-xs bg-surface-container px-space-sm py-space-xs rounded-DEFAULT">
-                      <span class="font-label-caps text-label-caps text-secondary uppercase tracking-wider">Liturgia Diária</span>
-                    </div>
-                    <span class="font-label-md text-label-md text-on-surface-variant font-medium" id="liturgy-date-label">Carregando liturgia do dia…</span>
-                  </div>
-
-                  <!-- Ornamento de Cruz Grega Dourada -->
-                  <div class="flex items-center gap-space-sm my-space-md text-secondary">
-                    <div class="h-px flex-grow bg-surface-variant"></div>
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                      <path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8V2z"></path>
+                <div class="mt-8 flex flex-col items-center gap-2.5">
+                  <button class="inline-flex items-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-space-lg py-3 rounded-DEFAULT shadow-md hover:bg-primary-container transition-all" onclick="openBible()" type="button">
+                    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path d="M2 6.5C4.5 5 8 5 12 7C16 5 19.5 5 22 6.5V19.5C19.5 18 16 18 12 20C8 18 4.5 18 2 19.5V6.5Z" stroke-linejoin="round" />
+                      <path d="M12 7V20" stroke-linecap="round" />
                     </svg>
-                    <div class="h-px flex-grow bg-surface-variant"></div>
-                  </div>
-
-                  <!-- Versículo em Destaque Serifado -->
-                  <blockquote class="my-space-md">
-                    <p class="font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-primary italic leading-relaxed" id="daily-verse-text">“Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.”
-                    </p>
-                    <footer class="mt-space-sm font-label-md text-label-md text-secondary tracking-widest uppercase font-semibold" id="daily-verse-ref">— Evangelho segundo São Mateus 11, 28
-                    </footer>
-                  </blockquote>
-
-                  <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-space-md" id="liturgy-summary-text">Abra a Bíblia Sagrada Ave Maria para ler na íntegra a Primeira Leitura, o Salmo Responsorial e o Evangelho de hoje, virando as folhas conforme a Liturgia da Palavra.
-                  </p>
-                </div>
-
-                <div class="mt-space-lg pt-space-md flex flex-wrap items-center justify-between gap-space-md">
-                  <div class="flex flex-wrap items-center gap-space-sm">
-                    <button class="inline-flex items-center gap-2 bg-primary text-on-primary font-label-md text-label-md px-space-lg py-3 rounded-DEFAULT shadow-md hover:bg-primary-container transition-all" onclick="openBible()" type="button">
-                      <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path d="M2 6.5C4.5 5 8 5 12 7C16 5 19.5 5 22 6.5V19.5C19.5 18 16 18 12 20C8 18 4.5 18 2 19.5V6.5Z" stroke-linejoin="round" />
-                        <path d="M12 7V20" stroke-linecap="round" />
-                      </svg>
-                      <span>Abrir a Bíblia</span>
-                    </button>
-                    <button class="inline-flex items-center gap-space-xs bg-surface-container font-label-md text-label-md text-primary px-space-md py-3 rounded-DEFAULT hover:bg-surface-container-high transition-colors" onclick="shareDailyVerse()" type="button">
-                      <span>Compartilhar</span>
-                    </button>
-                  </div>
-                  <span class="font-body-sm text-body-sm text-outline italic" id="liturgy-meta-label">Liturgia da Palavra</span>
+                    <span>Abrir a Bíblia</span>
+                  </button>
+                  <span class="font-label-caps text-[10px] text-secondary uppercase tracking-[0.22em]">Clique na capa ou escolha uma leitura ao lado</span>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <!-- ESTADO 2: BÍBLIA AVE MARIA ABERTA COM VIRADA DE FOLHA -->
-          <div class="hidden bible-open-shell" id="bible-open-view">
-            <!-- Barra Superior Discreta -->
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-              <div class="flex flex-wrap items-center gap-3">
-                <span class="inline-flex items-center px-3 py-1 bg-surface-container-lowest rounded-DEFAULT shadow-sm font-label-caps text-label-caps text-secondary uppercase tracking-widest">Bíblia Sagrada Ave Maria</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant italic" id="bible-open-meta">Liturgia Diária</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-surface-container-lowest hover:bg-surface-container text-primary rounded-DEFAULT shadow-sm font-label-md text-xs transition-colors" onclick="shareDailyVerse()" type="button">
-                  <span>Compartilhar</span>
-                </button>
-                <button class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-DEFAULT shadow-sm font-label-md text-xs transition-colors" onclick="closeBible()" type="button">
-                  <span>Fechar Bíblia</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Grade Principal: Índice Lateral de Leituras + Bíblia Aberta -->
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-              <!-- Seleção Lateral de Leituras (Índice estilo Bíblia Ave Maria) -->
-              <aside aria-label="Índice de leituras do dia" class="xl:col-span-3 flex flex-col gap-3">
-                <div class="bg-surface-container-lowest/90 rounded-lg p-4 shadow-sm border border-outline-variant/20">
-                  <span class="font-label-caps text-[10px] text-secondary uppercase tracking-[0.2em] block mb-3">Leituras de Hoje</span>
-                  <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-1 gap-2" id="bible-lateral-tabs"></div>
-                  <p class="hidden xl:block mt-4 pt-3 border-t border-surface-container font-body-sm text-xs text-outline leading-relaxed">
-                    Selecione uma leitura acima ou clique diretamente nas páginas da Bíblia para virar a folha.
-                  </p>
-                </div>
-              </aside>
-
-              <!-- Livro Aberto em Couro Marrom com Fitilhos e Folhas -->
-              <div class="xl:col-span-9">
+              <!-- ESTADO 2: BÍBLIA AVE MARIA ABERTA COM VIRADA DE FOLHA -->
+              <div class="hidden bible-open-shell" id="bible-open-view">
                 <div class="bible-leather-binding">
                   <!-- Fitilhos Marcadores (Vermelho e Azul Mariano) -->
                   <div aria-hidden="true" class="bible-ribbon bible-ribbon-red"></div>
@@ -556,14 +515,12 @@
 
                     <!-- PÁGINA ESQUERDA (clique volta folha) -->
                     <div class="bible-page bible-page-left cursor-pointer" onclick="prevBiblePage()" title="Clique para voltar à leitura anterior">
-                      <div>
-                        <div class="flex items-center justify-between gap-2 pb-2 mb-4 border-b border-secondary/25 text-[11px] font-label-caps tracking-widest uppercase text-secondary/90">
-                          <span id="bible-page-left-num">1618</span>
-                          <span class="truncate text-right" id="bible-page-left-header">Liturgia Diária</span>
-                        </div>
-                        <div class="bible-page-content-fade" id="bible-page-left-content"></div>
+                      <div class="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-secondary/25 text-[10px] font-label-caps tracking-widest uppercase text-secondary/90 shrink-0">
+                        <span id="bible-page-left-num">1618</span>
+                        <span class="truncate text-right" id="bible-page-left-header">Liturgia Diária</span>
                       </div>
-                      <div class="mt-6 pt-2 flex items-center justify-between text-[11px] font-label-caps uppercase tracking-widest text-secondary/70">
+                      <div class="bible-page-scroll bible-page-content-fade" id="bible-page-left-content"></div>
+                      <div class="mt-3 pt-2 flex items-center justify-between text-[10px] font-label-caps uppercase tracking-widest text-secondary/70 shrink-0">
                         <span>← Folha anterior</span>
                         <span class="hidden sm:inline">Edição Ave Maria</span>
                       </div>
@@ -571,14 +528,12 @@
 
                     <!-- PÁGINA DIREITA (clique avança folha) -->
                     <div class="bible-page bible-page-right cursor-pointer" onclick="nextBiblePage()" title="Clique para avançar à próxima leitura">
-                      <div>
-                        <div class="flex items-center justify-between gap-2 pb-2 mb-4 border-b border-secondary/25 text-[11px] font-label-caps tracking-widest uppercase text-secondary/90">
-                          <span class="truncate" id="bible-page-right-header">Leitura</span>
-                          <span id="bible-page-right-num">1619</span>
-                        </div>
-                        <div class="bible-page-content-fade" id="bible-page-right-content"></div>
+                      <div class="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-secondary/25 text-[10px] font-label-caps tracking-widest uppercase text-secondary/90 shrink-0">
+                        <span class="truncate" id="bible-page-right-header">Leitura</span>
+                        <span id="bible-page-right-num">1619</span>
                       </div>
-                      <div class="mt-6 pt-2 flex items-center justify-end text-[11px] font-label-caps uppercase tracking-widest text-secondary/70">
+                      <div class="bible-page-scroll bible-page-content-fade" id="bible-page-right-content"></div>
+                      <div class="mt-3 pt-2 flex items-center justify-end text-[10px] font-label-caps uppercase tracking-widest text-secondary/70 shrink-0">
                         <span>Próxima folha →</span>
                       </div>
                     </div>
@@ -586,7 +541,7 @@
                 </div>
 
                 <!-- Controles Inferiores de Navegação de Folhas -->
-                <div class="mt-12 flex flex-wrap items-center justify-between gap-3 px-1">
+                <div class="mt-11 flex flex-wrap items-center justify-between gap-3 px-1">
                   <button class="px-4 py-2 rounded-DEFAULT bg-surface-container-lowest hover:bg-surface-container text-primary shadow-sm font-label-md text-xs font-semibold transition-colors disabled:opacity-40 disabled:pointer-events-none" id="bible-btn-prev" onclick="prevBiblePage()" type="button">
                     ← Leitura Anterior
                   </button>
@@ -596,6 +551,7 @@
                   </button>
                 </div>
               </div>
+
             </div>
           </div>
 
@@ -765,18 +721,19 @@
     }
 
     function shareDailyVerse() {
-      const text = document.getElementById("daily-verse-text").innerText;
-      const ref = document.getElementById("daily-verse-ref").innerText;
-      const payload = `${text} ${ref} — ORANTIBUS`;
+      const payload =
+        window.OrantibusLiturgia && typeof window.OrantibusLiturgia.getShareText === "function"
+          ? window.OrantibusLiturgia.getShareText()
+          : "Liturgia Diária — ORANTIBUS";
 
       if (navigator.share) {
         navigator.share({ title: "Liturgia Diária — ORANTIBUS", text: payload }).catch(() => {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(payload).then(() => {
-          window.OrantibusShared.showToast("Versículo copiado para a área de transferência.", "content_copy");
+          window.OrantibusShared.showToast("Evangelho copiado para a área de transferência.", "content_copy");
         });
       } else {
-        window.OrantibusShared.showToast("Versículo pronto para compartilhamento.", "share");
+        window.OrantibusShared.showToast("Liturgia pronta para compartilhamento.", "share");
       }
     }
 
