@@ -4,6 +4,17 @@ Todas as alterações realizadas durante a transformação do projeto inicial (*
 
 ---
 
+## [1.3.2] — 2026-12-07
+
+### Modal Editorial de Conclusão do Santo Terço
+- **`pages/terco-mariano-oracao.html`** e **`pages/terco-mariano-contemplativo.html`** *(atualizados)*:
+  - Adicionado o modal `#rosary-complete-modal` seguindo rigorosamente o padrão visual dos modais do portal (cabeçalho sólido `bg-primary`, caixa de citação em `bg-surface-container` com filete dourado lateral, rodapé sólido `bg-surface-container-low`, sem gradientes).
+  - Inclui opções para **Rezar Novamente**, **Outros Mistérios** e **Voltar ao Início**.
+- **`js/rosario-engine.js`** *(atualizado)*:
+  - Ao concluir o último passo do Terço (Sinal da Cruz final), exibe o modal de conclusão (`openCompletionModal`) em vez de reiniciar automaticamente, com suporte a `restartRosary()`, `closeCompletionModal()` e fechamento pela tecla `Esc`.
+
+---
+
 ## [1.3.1] — 2026-12-07
 
 ### Modo Tela Cheia Imersivo nas Telas de Meditação do Terço
