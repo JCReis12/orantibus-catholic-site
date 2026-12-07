@@ -17,10 +17,10 @@ window.OrantibusLiturgia = (function () {
   function formatBiblicalText(str) {
     const cleaned = sanitizeText(str);
     if (!cleaned) return "";
-    // Insere espaço sutil entre número de versículo colado à palavra (ex: "29Jesus" -> "29 Jesus")
+    // Insere espaço sutil entre número de versículo colado à palavra (ex: "29Jesus" ou "10os" -> "10 os")
     return cleaned
-      .replace(/([.!?…])(\d+)/g, "$1 $2")
-      .replace(/(\d+[a-z]?)([A-ZÁÀÂÃÉÈÊÍÏÓÔÕÖÚÇ“"])/g, "$1 $2")
+      .replace(/([.!?…,;:])(\d+)/g, "$1 $2")
+      .replace(/(\d+[a-z]?)([A-Za-zÁÀÂÃÉÈÊÍÏÓÔÕÖÚÇáàâãéèêíïóôõöúç“"])/g, "$1 $2")
       .replace(/\s{2,}/g, " ")
       .trim();
   }
@@ -415,7 +415,7 @@ window.OrantibusLiturgia = (function () {
 
     container.innerHTML = bibleState.spreads
       .map((spread, idx) => {
-        const isActive = idx === bibleState.currentIndex;
+        const isActive = bibleState.isOpen && idx === bibleState.currentIndex;
         const refText = spread.reference ? escapeHtml(spread.reference) : "Liturgia de hoje";
         return `
           <button
@@ -434,6 +434,13 @@ window.OrantibusLiturgia = (function () {
         `;
       })
       .join("");
+  }
+
+  function updateToggleOpenButton() {
+    const labelEl = document.getElementById("bible-toggle-open-label");
+    if (labelEl) {
+      labelEl.textContent = bibleState.isOpen ? "Fechar Bíblia" : "Abrir Bíblia";
+    }
   }
 
   function renderBibleSpreadContent() {
@@ -513,7 +520,7 @@ window.OrantibusLiturgia = (function () {
     renderBibleTabs();
   }
 
-  function openBible() {
+  function openBible(initialIndex) {
     if (bibleState.isOpen || bibleState.isAnimating) return;
     bibleState.isAnimating = true;
 
@@ -524,13 +531,19 @@ window.OrantibusLiturgia = (function () {
     if (bibleState.spreads.length === 0) {
       bibleState.spreads = buildBibleSpreads(bibleState.liturgia);
     }
-    renderBibleSpreadContent();
+    if (typeof initialIndex === "number" && initialIndex >= 0 && initialIndex < bibleState.spreads.length) {
+      bibleState.currentIndex = initialIndex;
+    }
 
     if (closedBook) {
       closedBook.classList.add("is-opening");
     }
 
     setTimeout(() => {
+      bibleState.isOpen = true;
+      renderBibleSpreadContent();
+      updateToggleOpenButton();
+
       if (closedView) closedView.classList.add("hidden");
       if (openView) {
         openView.classList.remove("hidden");
@@ -539,7 +552,6 @@ window.OrantibusLiturgia = (function () {
         });
       }
       if (closedBook) closedBook.classList.remove("is-opening");
-      bibleState.isOpen = true;
       bibleState.isAnimating = false;
     }, 460);
   }
@@ -560,7 +572,17 @@ window.OrantibusLiturgia = (function () {
       if (closedView) closedView.classList.remove("hidden");
       bibleState.isOpen = false;
       bibleState.isAnimating = false;
+      updateToggleOpenButton();
+      renderBibleTabs();
     }, 340);
+  }
+
+  function toggleBibleOpen() {
+    if (bibleState.isOpen) {
+      closeBible();
+    } else {
+      openBible();
+    }
   }
 
   function selectBibleReading(targetIndex) {
@@ -568,7 +590,15 @@ window.OrantibusLiturgia = (function () {
     if (total === 0) return;
 
     const clamped = Math.max(0, Math.min(targetIndex, total - 1));
-    if (clamped === bibleState.currentIndex || bibleState.isAnimating) return;
+    if (bibleState.isAnimating) return;
+
+    // Se a Bíblia ainda estiver fechada, clicar em qualquer leitura lateral já a abre nessa folha!
+    if (!bibleState.isOpen) {
+      openBible(clamped);
+      return;
+    }
+
+    if (clamped === bibleState.currentIndex) return;
 
     const direction = clamped > bibleState.currentIndex ? "next" : "prev";
     bibleState.isAnimating = true;
@@ -754,6 +784,16 @@ window.OrantibusLiturgia = (function () {
     }
   }
 
+  function getShareText() {
+    const data = bibleState.liturgia || DEFAULT_LITURGIA_FALLBACK;
+    const ev = data.evangelho;
+    if (ev && ev.destaque) {
+      const ref = ev.referencia ? ` (${ev.referencia})` : "";
+      return `${ev.destaque} — ${ev.titulo || "Evangelho"}${ref} — ORANTIBUS`;
+    }
+    return `${data.liturgia || "Liturgia Diária"} — ORANTIBUS`;
+  }
+
   async function initHomeLiturgia() {
     const section = document.getElementById("liturgia-diaria");
     if (!section) return null;
@@ -761,10 +801,12 @@ window.OrantibusLiturgia = (function () {
     // Prepara a Bíblia imediatamente com fallback enquanto a API responde
     bibleState.spreads = buildBibleSpreads(bibleState.liturgia);
     renderBibleSpreadContent();
+    updateToggleOpenButton();
 
     // Expor atalhos globais para os botões da Bíblia
     window.openBible = openBible;
     window.closeBible = closeBible;
+    window.toggleBibleOpen = toggleBibleOpen;
     window.selectBibleReading = selectBibleReading;
     window.nextBiblePage = nextBiblePage;
     window.prevBiblePage = prevBiblePage;
@@ -786,9 +828,11 @@ window.OrantibusLiturgia = (function () {
     initHomeLiturgia,
     openBible,
     closeBible,
+    toggleBibleOpen,
     selectBibleReading,
     nextBiblePage,
     prevBiblePage,
-    buildBibleSpreads
+    buildBibleSpreads,
+    getShareText
   };
 })();
