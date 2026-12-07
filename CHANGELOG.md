@@ -4,6 +4,16 @@ Todas as alterações realizadas durante a transformação do projeto inicial (*
 
 ---
 
+## [1.3.1] — 2026-12-07
+
+### Modo Tela Cheia Imersivo nas Telas de Meditação do Terço
+- **`pages/terco-mariano-oracao.html`** e **`pages/terco-mariano-contemplativo.html`** *(atualizados)*:
+  - Removido o cabeçalho fixo (`<header>`) e o espaçamento superior (`pt-20`), permitindo que a arte sacra ocupe **100% da viewport** durante a oração.
+  - Adicionado um botão flutuante discreto com ícone de casa (*Home*) no canto superior esquerdo (`top-4 left-4`) para retornar rapidamente à página inicial.
+  - Ajustado o painel lateral expansível (`#prayer-aside`) e seu backdrop para acompanhar toda a altura da tela (`top-0`).
+
+---
+
 ## [1.3.0] — 2026-12-04
 
 ### Bíblia Sagrada Ave Maria Interativa (Liturgia Diária)
