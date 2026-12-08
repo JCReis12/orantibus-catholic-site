@@ -173,14 +173,19 @@ window.OrantibusRosaryEngine = (function () {
       });
     });
 
-    // Encerramento: Salve Rainha + Sinal da Cruz
+    // Encerramento: Salve Rainha + Sinal da Cruz (sempre com a obra da Coroação de Nossa Senhora)
     const closingLabels = ["Salve Rainha", "Sinal da Cruz Final"];
+    const salveRainhaImage = "../img/terco/gloriosos/5-coroacao.jpg";
+    const salveRainhaAlt = "Salve Rainha — A Coroação de Nossa Senhora como Rainha do Céu e da Terra";
+
     steps.push({
       stageId: "salve",
       stageIndex: 8,
       mysteryIndex: 4,
       isAnnouncement: false,
       prayerKey: "salveRainha",
+      customImage: salveRainhaImage,
+      customAlt: salveRainhaAlt,
       pillPrompt: "Reze a Salve Rainha",
       asideTitle: "Salve Rainha",
       asideSubtitle: "Encerramento do Terço • 1 de 2",
@@ -195,6 +200,8 @@ window.OrantibusRosaryEngine = (function () {
       mysteryIndex: 4,
       isAnnouncement: false,
       prayerKey: "sinalDaCruz",
+      customImage: salveRainhaImage,
+      customAlt: salveRainhaAlt,
       pillPrompt: "Faça o Sinal da Cruz",
       asideTitle: "Sinal da Santa Cruz",
       asideSubtitle: "Encerramento do Terço • 2 de 2",
@@ -319,8 +326,8 @@ window.OrantibusRosaryEngine = (function () {
       // Imagem sacra de fundo ou marcador descritivo (limpo, protagonista)
       const imgEl = document.getElementById("mystery-artwork");
       const placeholderEl = document.getElementById("mystery-artwork-placeholder");
-      const targetImgSrc = mystery ? mystery.image : groupData.coverImage;
-      const targetImgAlt = mystery ? mystery.title : groupData.name;
+      const targetImgSrc = step.customImage || (mystery ? mystery.image : groupData.coverImage);
+      const targetImgAlt = step.customAlt || (mystery ? mystery.title : groupData.name);
       if (imgEl && targetImgSrc) {
         imgEl.classList.remove("hidden");
         if (placeholderEl) placeholderEl.classList.add("hidden");
