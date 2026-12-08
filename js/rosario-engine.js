@@ -6,6 +6,7 @@ window.OrantibusRosaryEngine = (function () {
 
   function buildSequence(groupData) {
     const groupAdjectiveLower = (groupData.shortName || "gozoso").toLowerCase();
+    const introLabels = ["Sinal da Cruz", "Oferecimento do Terço"];
     const steps = [
       {
         stageId: "sinal",
@@ -15,9 +16,22 @@ window.OrantibusRosaryEngine = (function () {
         prayerKey: "sinalDaCruz",
         pillPrompt: "Faça o Sinal da Cruz",
         asideTitle: "Sinal da Santa Cruz",
-        asideSubtitle: "Orações Iniciais",
-        dotsLabels: ["Sinal da Cruz"],
+        asideSubtitle: "Orações Iniciais • 1 de 2",
+        dotsLabels: introLabels,
         dotIndex: 0,
+        nextLabel: "Avançar"
+      },
+      {
+        stageId: "sinal",
+        stageIndex: 0,
+        mysteryIndex: -1,
+        isAnnouncement: false,
+        prayerKey: "oferecimento",
+        pillPrompt: "Reze o Oferecimento do Terço",
+        asideTitle: "Oferecimento do Terço",
+        asideSubtitle: "Orações Iniciais • 2 de 2",
+        dotsLabels: introLabels,
+        dotIndex: 1,
         nextLabel: "Avançar"
       },
       {
@@ -28,7 +42,7 @@ window.OrantibusRosaryEngine = (function () {
         prayerKey: "credo",
         pillPrompt: "Reze o Credo",
         asideTitle: "Símbolo dos Apóstolos (Credo)",
-        asideSubtitle: "Orações Iniciais",
+        asideSubtitle: "Profissão de Fé",
         dotsLabels: ["Credo"],
         dotIndex: 0,
         nextLabel: "Avançar"
@@ -88,7 +102,7 @@ window.OrantibusRosaryEngine = (function () {
       nextLabel: "Ir ao 1º Mistério"
     });
 
-    // 5 Mistérios: Tela de Anúncio + Pai-Nosso + 10 Ave-Marias + Glória & Jaculatória
+    // 5 Mistérios: Tela de Anúncio + Pai-Nosso + 10 Ave-Marias + Glória ao Pai + Ó meu Jesus
     const decadeDotLabels = [
       "Pai-Nosso",
       "1ª Ave-Maria",
@@ -101,7 +115,8 @@ window.OrantibusRosaryEngine = (function () {
       "8ª Ave-Maria",
       "9ª Ave-Maria",
       "10ª Ave-Maria",
-      "Glória ao Pai e Ó meu Jesus"
+      "Glória ao Pai",
+      "Ó meu Jesus"
     ];
 
     groupData.mysteries.forEach((m, idx) => {
@@ -134,7 +149,7 @@ window.OrantibusRosaryEngine = (function () {
         prayerKey: "paiNosso",
         pillPrompt: "Reze um Pai-Nosso",
         asideTitle: `Pai-Nosso • ${m.roman} Mistério`,
-        asideSubtitle: `${m.ordinal} • Conta 1 de 12`,
+        asideSubtitle: `${m.ordinal} • Conta 1 de 13`,
         dotsLabels: decadeDotLabels,
         dotIndex: 0,
         nextLabel: "Avançar"
@@ -157,26 +172,57 @@ window.OrantibusRosaryEngine = (function () {
         });
       }
 
-      // 4. Glória ao Pai & Jaculatória de Fátima
+      // 4. Glória ao Pai
       steps.push({
         stageId: `misterio-${idx + 1}`,
         stageIndex,
         mysteryIndex: idx,
         isAnnouncement: false,
-        prayerKey: "gloria",
+        prayerKey: "gloriaSimples",
         pillPrompt: "Reze o Glória ao Pai",
-        asideTitle: `Glória & Jaculatória • ${m.roman} Mistério`,
-        asideSubtitle: `${m.ordinal} • Encerramento da Dezena`,
+        asideTitle: `Glória ao Pai • ${m.roman} Mistério`,
+        asideSubtitle: `${m.ordinal} • Glória ao Pai`,
         dotsLabels: decadeDotLabels,
         dotIndex: 11,
-        nextLabel: idx < 4 ? `Ir ao ${idx + 2}º Mistério` : "Ir à Salve Rainha"
+        nextLabel: "Avançar"
+      });
+
+      // 5. Ó meu Jesus (Jaculatória de Fátima)
+      steps.push({
+        stageId: `misterio-${idx + 1}`,
+        stageIndex,
+        mysteryIndex: idx,
+        isAnnouncement: false,
+        prayerKey: "oMeuJesus",
+        pillPrompt: "Reze: Ó meu Jesus",
+        asideTitle: `Ó meu Jesus • ${m.roman} Mistério`,
+        asideSubtitle: `${m.ordinal} • Jaculatória de Fátima`,
+        dotsLabels: decadeDotLabels,
+        dotIndex: 12,
+        nextLabel: idx < 4 ? `Ir ao ${idx + 2}º Mistério` : "Ir ao Agradecimento"
       });
     });
 
-    // Encerramento: Salve Rainha + Sinal da Cruz (sempre com a obra da Coroação de Nossa Senhora)
-    const closingLabels = ["Salve Rainha", "Sinal da Cruz Final"];
+    // Encerramento: Agradecimento + Salve Rainha + Sinal da Cruz (sempre com a obra da Coroação de Nossa Senhora)
+    const closingLabels = ["Agradecimento", "Salve Rainha", "Sinal da Cruz Final"];
     const salveRainhaImage = "../img/terco/gloriosos/5-coroacao.jpg";
     const salveRainhaAlt = "Salve Rainha — A Coroação de Nossa Senhora como Rainha do Céu e da Terra";
+
+    steps.push({
+      stageId: "salve",
+      stageIndex: 8,
+      mysteryIndex: 4,
+      isAnnouncement: false,
+      prayerKey: "agradecimento",
+      customImage: salveRainhaImage,
+      customAlt: salveRainhaAlt,
+      pillPrompt: "Reze o Agradecimento",
+      asideTitle: "Agradecimento (Infinitas Graças)",
+      asideSubtitle: "Encerramento do Terço • 1 de 3",
+      dotsLabels: closingLabels,
+      dotIndex: 0,
+      nextLabel: "Ir à Salve Rainha"
+    });
 
     steps.push({
       stageId: "salve",
@@ -188,9 +234,9 @@ window.OrantibusRosaryEngine = (function () {
       customAlt: salveRainhaAlt,
       pillPrompt: "Reze a Salve Rainha",
       asideTitle: "Salve Rainha",
-      asideSubtitle: "Encerramento do Terço • 1 de 2",
+      asideSubtitle: "Encerramento do Terço • 2 de 3",
       dotsLabels: closingLabels,
-      dotIndex: 0,
+      dotIndex: 1,
       nextLabel: "Avançar"
     });
 
@@ -204,9 +250,9 @@ window.OrantibusRosaryEngine = (function () {
       customAlt: salveRainhaAlt,
       pillPrompt: "Faça o Sinal da Cruz",
       asideTitle: "Sinal da Santa Cruz",
-      asideSubtitle: "Encerramento do Terço • 2 de 2",
+      asideSubtitle: "Encerramento do Terço • 3 de 3",
       dotsLabels: closingLabels,
-      dotIndex: 1,
+      dotIndex: 2,
       nextLabel: "Concluir Terço"
     });
 
@@ -259,7 +305,7 @@ window.OrantibusRosaryEngine = (function () {
       container.innerHTML = "";
       if (!step.dotsLabels || step.dotsLabels.length === 0) return;
 
-      const isDecade = step.dotsLabels.length === 12;
+      const isDecade = step.dotsLabels.length === 13;
 
       step.dotsLabels.forEach((label, idx) => {
         const btn = document.createElement("button");
@@ -470,9 +516,11 @@ window.OrantibusRosaryEngine = (function () {
           const counterTxt =
             step.prayerKey === "paiNosso"
               ? "Pai-Nosso"
-              : step.prayerKey === "gloria"
+              : step.prayerKey === "gloriaSimples" || step.prayerKey === "gloria"
                 ? "Glória"
-                : `${step.dotIndex}/10`;
+                : step.prayerKey === "oMeuJesus"
+                  ? "Ó meu Jesus"
+                  : `${step.dotIndex}/10`;
           stagePillBottom.textContent = `${mystery.roman} Mistério · ${counterTxt}`;
         } else {
           stagePillBottom.textContent = step.asideTitle;
