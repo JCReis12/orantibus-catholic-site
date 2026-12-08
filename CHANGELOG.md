@@ -4,6 +4,16 @@ Todas as alterações realizadas durante a transformação do projeto inicial (*
 
 ---
 
+## [1.3.3] — 2026-12-07
+
+### Inserção das Imagens Definitivas — Mistérios Gloriosos
+- **`img/terco/gloriosos/`** *(adicionados)*:
+  - Salvas as 5 imagens definitivas dos Mistérios Gloriosos em alta qualidade (`1-ressurreicao.jpg`, `2-ascensao.jpg`, `3-pentecostes.jpg`, `4-assuncao.png` e `5-coroacao.jpg`), com remoção limpa das faixas laterais sólidas nas obras de Pentecostes e Assunção para exibição em tela cheia sem bordas.
+- **`js/rosario-data.js`** *(atualizado)*:
+  - Vinculada a propriedade `image` em todos os 5 Mistérios Gloriosos.
+
+---
+
 ## [1.3.2] — 2026-12-07
 
 ### Modal Editorial de Conclusão do Santo Terço
