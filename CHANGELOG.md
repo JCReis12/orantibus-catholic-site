@@ -4,6 +4,20 @@ Todas as alterações realizadas durante a transformação do projeto inicial (*
 
 ---
 
+## [1.4.0] — 2026-12-08
+
+### Nova Página Guiada: Hora da Graça Universal (8 de Dezembro)
+- **`js/hora-da-graca-data.js`** *(adicionado)*:
+  - Estruturada a sequência completa e acompanhável de 23 passos da Hora da Graça: Sinal da Cruz, Oração inicial à Conceição Imaculada de Maria, momento de Pedidos com sugestões de intenções (destacando a conversão de alguém especial), 7 Ave-Marias em honra das 7 Dores do Coração Imaculado, 3 Glórias ao Pai explicitamente intercalados com a jaculatória *"Rosa Mística, rogai por nós!"*, 5 pontos de Meditação na Paixão e Morte de Jesus, ponte para o Santo Rosário/Terço Mariano e o **Salmo 50 (51) — Miserere completo**.
+- **`js/hora-da-graca-engine.js`** *(adicionado)*:
+  - Motor interativo passo a passo com foco central nas orações, trilha clicável das 7 etapas, sub-contadores de contas clicáveis, relógio discreto da Hora da Graça, atalhos de teclado (`←`/`→`/`Esc`) e modal sóbrio de conclusão.
+- **`pages/hora-da-graca.html`** *(adicionado)*:
+  - Página dedicada no padrão editorial ORANTIBUS (sem gradientes artificiais, tipografia serifada em destaque central).
+- **`index.html`** *(atualizado)*:
+  - Adicionado link **Hora da Graça** na navegação principal (desktop e mobile) e cartão especial de acesso na seção **Orações Principais**.
+
+---
+
 ## [1.3.3] — 2026-12-07
 
 ### Inserção das Imagens Definitivas — Mistérios Gloriosos
