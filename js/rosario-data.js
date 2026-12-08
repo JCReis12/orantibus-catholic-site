@@ -407,6 +407,7 @@ window.OrantibusRosaryData = {
           guidance: "Reze com alegria pascal, pedindo uma fé firme e inabalável na presença viva de Jesus Ressuscitado.",
           artworkCaption: "Alta Renascença Italiana",
           artworkTitle: "A Ressurreição de Nosso Senhor",
+          image: "../img/terco/gloriosos/1-ressurreicao.jpg",
           imagePlaceholder: "Imagem: Gloriosa • O Triunfo da Ressurreição"
         },
         {
@@ -424,6 +425,7 @@ window.OrantibusRosaryData = {
           guidance: "Eleve o coração às realidades do alto, pedindo a virtude da esperança em meio às peregrinações deste mundo.",
           artworkCaption: "Arte Sacra Clássica",
           artworkTitle: "A Ascensão do Senhor aos Céus",
+          image: "../img/terco/gloriosos/2-ascensao.jpg",
           imagePlaceholder: "Imagem: A Ascensão de Nosso Senhor Jesus Cristo aos Céus"
         },
         {
@@ -441,6 +443,7 @@ window.OrantibusRosaryData = {
           guidance: "Invoque o Espírito Santo sobre a Igreja, sobre sua família e sobre suas decisões diárias.",
           artworkCaption: "Arte Sacra de Pentecostes",
           artworkTitle: "A Vinda do Espírito Santo",
+          image: "../img/terco/gloriosos/3-pentecostes.jpg",
           imagePlaceholder: "Imagem: A Descida do Espírito Santo sobre Nossa Senhora e os Apóstolos"
         },
         {
@@ -458,6 +461,7 @@ window.OrantibusRosaryData = {
           guidance: "Peça a Nossa Senhora a graça de uma vida santa e de uma morte serena na amizade de Deus.",
           artworkCaption: "Arte Sacra Mariana",
           artworkTitle: "A Assunção da Virgem Maria",
+          image: "../img/terco/gloriosos/4-assuncao.png",
           imagePlaceholder: "Imagem: A Assunção de Nossa Senhora em Corpo e Alma ao Céu"
         },
         {
@@ -475,6 +479,7 @@ window.OrantibusRosaryData = {
           guidance: "Consagre sua vida à Rainha do Céu e da Terra, agradecendo todas as graças recebidas ao longo deste Terço.",
           artworkCaption: "Alta Renascença Italiana",
           artworkTitle: "A Coroação da Virgem Maria",
+          image: "../img/terco/gloriosos/5-coroacao.jpg",
           imagePlaceholder: "Imagem: A Coroação de Nossa Senhora como Rainha do Céu e da Terra"
         }
       ]
