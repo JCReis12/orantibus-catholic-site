@@ -7,6 +7,8 @@ window.OrantibusRosaryEngine = (function () {
   function buildSequence(groupData) {
     const groupAdjectiveLower = (groupData.shortName || "gozoso").toLowerCase();
     const introLabels = ["Sinal da Cruz", "Oferecimento do Terço"];
+    const introImage = "../img/terco/santissima-trindade.jpg";
+    const introAlt = "Santíssima Trindade — Pai, Filho e Espírito Santo com os Santos";
     const steps = [
       {
         stageId: "sinal",
@@ -15,6 +17,8 @@ window.OrantibusRosaryEngine = (function () {
         isAnnouncement: false,
         showOnScreen: true,
         prayerKey: "sinalDaCruz",
+        customImage: introImage,
+        customAlt: introAlt,
         pillPrompt: "Faça o Sinal da Cruz",
         asideTitle: "Sinal da Santa Cruz",
         asideSubtitle: "Orações Iniciais • 1 de 2",
@@ -29,6 +33,8 @@ window.OrantibusRosaryEngine = (function () {
         isAnnouncement: false,
         showOnScreen: true,
         prayerKey: "oferecimento",
+        customImage: introImage,
+        customAlt: introAlt,
         pillPrompt: "Reze o Oferecimento do Terço",
         asideTitle: "Oferecimento do Terço",
         asideSubtitle: "Orações Iniciais • 2 de 2",
@@ -43,6 +49,8 @@ window.OrantibusRosaryEngine = (function () {
         isAnnouncement: false,
         showOnScreen: true,
         prayerKey: "credo",
+        customImage: introImage,
+        customAlt: introAlt,
         pillPrompt: "Reze o Credo",
         asideTitle: "Símbolo dos Apóstolos (Credo)",
         asideSubtitle: "Profissão de Fé",
