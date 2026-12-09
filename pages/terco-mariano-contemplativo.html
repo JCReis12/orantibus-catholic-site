@@ -46,6 +46,15 @@
         <h1 class="font-headline-lg text-3xl sm:text-4xl lg:text-5xl text-white font-semibold leading-tight max-w-3xl drop-shadow-md" id="announcement-title">A Anunciação do Arcanjo Gabriel à Virgem Maria</h1>
       </div>
 
+      <!-- ORAÇÃO EM DESTAQUE NA TELA (Sinal da Cruz, Oferecimento, Credo e Agradecimento) -->
+      <div class="hidden absolute inset-0 z-10 bg-black/35 flex-col items-center justify-center text-center px-6 sm:px-12 pt-24 pb-24 overflow-y-auto transition-opacity duration-300" id="center-prayer-overlay">
+        <div class="max-w-3xl mx-auto space-y-4">
+          <span class="font-label-caps text-xs sm:text-sm text-secondary-fixed uppercase tracking-[0.2em] block drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]" id="center-prayer-label">Orações Iniciais</span>
+          <p class="font-quote-sacred text-xl sm:text-2xl lg:text-[27px] text-white leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]" id="center-prayer-part1"></p>
+          <p class="font-quote-sacred text-lg sm:text-xl lg:text-2xl text-white/95 leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]" id="center-prayer-part2"></p>
+        </div>
+      </div>
+
       <div class="absolute bottom-5 inset-x-0 z-20 px-4 sm:px-8 flex items-center justify-between gap-3 pointer-events-none">
         <div class="pointer-events-auto flex items-center gap-2 sm:gap-3 bg-primary/75 backdrop-blur-md text-white px-3 py-2 rounded-full shadow-lg border border-white/15">
           <button class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-md text-xs sm:text-sm transition-colors disabled:opacity-35 disabled:pointer-events-none" id="btn-prev-bead" onclick="prevBead()" type="button">Anterior</button>
