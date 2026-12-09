@@ -13,6 +13,7 @@ window.OrantibusRosaryEngine = (function () {
         stageIndex: 0,
         mysteryIndex: -1,
         isAnnouncement: false,
+        showOnScreen: true,
         prayerKey: "sinalDaCruz",
         pillPrompt: "Faça o Sinal da Cruz",
         asideTitle: "Sinal da Santa Cruz",
@@ -26,6 +27,7 @@ window.OrantibusRosaryEngine = (function () {
         stageIndex: 0,
         mysteryIndex: -1,
         isAnnouncement: false,
+        showOnScreen: true,
         prayerKey: "oferecimento",
         pillPrompt: "Reze o Oferecimento do Terço",
         asideTitle: "Oferecimento do Terço",
@@ -39,6 +41,7 @@ window.OrantibusRosaryEngine = (function () {
         stageIndex: 1,
         mysteryIndex: -1,
         isAnnouncement: false,
+        showOnScreen: true,
         prayerKey: "credo",
         pillPrompt: "Reze o Credo",
         asideTitle: "Símbolo dos Apóstolos (Credo)",
@@ -213,6 +216,7 @@ window.OrantibusRosaryEngine = (function () {
       stageIndex: 8,
       mysteryIndex: 4,
       isAnnouncement: false,
+      showOnScreen: true,
       prayerKey: "agradecimento",
       customImage: salveRainhaImage,
       customAlt: salveRainhaAlt,
@@ -399,11 +403,12 @@ window.OrantibusRosaryEngine = (function () {
         : groupData.coverPlaceholder || `Imagem dos ${groupData.name}`;
       if (artworkLabelEl) {
         artworkLabelEl.textContent = targetPlaceholder;
-        artworkLabelEl.classList.toggle("opacity-0", Boolean(step.isAnnouncement));
+        artworkLabelEl.classList.toggle("opacity-0", Boolean(step.isAnnouncement || step.showOnScreen));
       }
 
       // Alternância entre Tela de Anúncio do Mistério vs Tela de Oração/Contas
       const announcementOverlay = document.getElementById("mystery-announcement-overlay");
+      const centerPrayerOverlay = document.getElementById("center-prayer-overlay");
       const topBeadBar = document.getElementById("top-bead-bar");
       const topGradient = document.getElementById("top-subtle-gradient");
 
@@ -411,6 +416,10 @@ window.OrantibusRosaryEngine = (function () {
         if (announcementOverlay) {
           announcementOverlay.classList.remove("hidden");
           announcementOverlay.classList.add("flex");
+        }
+        if (centerPrayerOverlay) {
+          centerPrayerOverlay.classList.add("hidden");
+          centerPrayerOverlay.classList.remove("flex");
         }
         if (topBeadBar) topBeadBar.classList.add("hidden");
         if (topGradient) topGradient.classList.add("opacity-0");
@@ -427,6 +436,20 @@ window.OrantibusRosaryEngine = (function () {
 
         setText("top-prayer-pill", step.pillPrompt);
         renderDots(step);
+
+        // Exibe a oração diretamente na frente da tela nas etapas iniciais e no Agradecimento
+        if (centerPrayerOverlay) {
+          if (step.showOnScreen && prayer) {
+            centerPrayerOverlay.classList.remove("hidden");
+            centerPrayerOverlay.classList.add("flex");
+            setText("center-prayer-label", prayer.titlePt || step.asideTitle);
+            setHTML("center-prayer-part1", (prayer.part1Pt || "").replace(/text-primary/g, "text-secondary-fixed"));
+            setHTML("center-prayer-part2", (prayer.part2Pt || "").replace(/text-primary/g, "text-secondary-fixed"));
+          } else {
+            centerPrayerOverlay.classList.add("hidden");
+            centerPrayerOverlay.classList.remove("flex");
+          }
+        }
       }
 
       // Conteúdo do Aside Lateral (Oração Escrita)
