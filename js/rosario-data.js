@@ -12,6 +12,16 @@ window.OrantibusRosaryData = {
       part1La: "“Per signum Sanctae Crucis, de inimicis nostris libera nos, Deus noster.”",
       part2La: "“In nomine Patris, et Filii, et Spiritus Sancti. <span class=\"font-headline-sm text-primary font-normal\">Amen.</span>”"
     },
+    oferecimento: {
+      titlePt: "Oferecimento do Terço",
+      titleLa: "Oblatio Rosarii",
+      labelPt: "Oferecimento • Orações Iniciais",
+      labelLa: "Oblatio • Orationes Initiales",
+      part1Pt: "“Divino Jesus, nós Vos oferecemos este terço que vamos rezar, meditando nos mistérios da nossa Redenção. Concedei-nos, por intercessão da Virgem Maria, Mãe de Deus e nossa Mãe, as virtudes que nos são necessárias para bem rezá-lo e a graça de ganharmos as indulgências desta santa devoção.”",
+      part2Pt: "“Oferecemos particularmente em desagravo dos pecados cometidos contra o Santíssimo Coração de Jesus e o Imaculado Coração de Maria; pela paz do mundo; pela conversão dos pecadores; pelas almas do Purgatório; pelas intenções do Santo Padre; pelo aumento e santificação do Clero; pelo nosso vigário; pela santificação das famílias; pelas missões; pelos doentes; pelos agonizantes; por todos aqueles que pediram nossas orações; pelo nosso país e por todas as nossas intenções particulares. <span class=\"font-headline-sm text-primary font-normal\">Amém.</span>”",
+      part1La: "“Divinissime Iesu, offerimus Tibi hoc Rosarium quod recitaturi sumus, meditantes mysteria nostrae Redemptionis. Concede nobis, per intercessionem Beatae Mariae Virginis, Matris Dei et Matris nostrae, virtutes necessarias ad bene orandum et gratiam consequendi indulgentias huius sanctae devotionis.”",
+      part2La: "“Offerimus praesertim in reparationem peccatorum contra Sacratissimum Cor Iesu et Immaculatum Cor Mariae; pro pace mundi, conversione peccatorum, animabus in Purgatorio, intentionibus Summi Pontificis, sanctificatione Cleri et familiarum, aegrotis, agonizantibus et omnibus intentionibus nostris. <span class=\"font-headline-sm text-primary font-normal\">Amen.</span>”"
+    },
     credo: {
       titlePt: "Símbolo dos Apóstolos (Credo)",
       titleLa: "Symbolum Apostolorum (Credo)",
@@ -61,6 +71,26 @@ window.OrantibusRosaryData = {
       part2Pt: "“Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o Céu e socorrei principalmente as que mais precisarem. <span class=\"font-headline-sm text-primary font-normal\">Amém.</span>”",
       part1La: "“Gloria Patri, et Filio, et Spiritui Sancto. Sicut erat in principio, et nunc, et semper, et in saecula saeculorum. Amen.”",
       part2La: "“O mi Iesu, dimitte nobis debita nostra, libera nos ab igne inferni, conduc in caelum omnes animas, praesertim illas quae maxime indigent misericordia tua. <span class=\"font-headline-sm text-primary font-normal\">Amen.</span>”"
+    },
+    oMeuJesus: {
+      titlePt: "Ó meu Jesus (Jaculatória de Fátima)",
+      titleLa: "Oratio Fatimensis (O mi Iesu)",
+      labelPt: "Jaculatória de Fátima • Encerramento da Dezena",
+      labelLa: "Oratio Fatimensis • Conclusio Decadis",
+      part1Pt: "“Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno,”",
+      part2Pt: "“levai as almas todas para o Céu e socorrei principalmente as que mais precisarem. <span class=\"font-headline-sm text-primary font-normal\">Amém.</span>”",
+      part1La: "“O mi Iesu, dimitte nobis debita nostra, libera nos ab igne inferni,”",
+      part2La: "“conduc in caelum omnes animas, praesertim illas quae maxime indigent misericordia tua. <span class=\"font-headline-sm text-primary font-normal\">Amen.</span>”"
+    },
+    agradecimento: {
+      titlePt: "Agradecimento",
+      titleLa: "Gratiarum Actio",
+      labelPt: "Agradecimento • Antes da Salve Rainha",
+      labelLa: "Gratiarum Actio • Ante Salve Regina",
+      part1Pt: "“Infinitas graças vos damos, Soberana Rainha, pelos benefícios que todos os dias recebemos de vossas mãos liberais.”",
+      part2Pt: "“Dignai-vos, agora e para sempre, tomar-nos debaixo do vosso poderoso amparo, e para mais vos obrigar, vos saudamos com uma Salve Rainha:”",
+      part1La: "“Infinitas gratias Tibi agimus, Regina clementissima, pro beneficiis quae quotidie ex liberalibus manibus Tuis accipimus.”",
+      part2La: "“Dignare nunc et semper nos sub potenti patrocinio Tuo suscipere, et ut Te magis obligemus, Te salutamus dicentes Salve Regina:”"
     },
     salveRainha: {
       titlePt: "Salve Rainha",
@@ -407,6 +437,7 @@ window.OrantibusRosaryData = {
           guidance: "Reze com alegria pascal, pedindo uma fé firme e inabalável na presença viva de Jesus Ressuscitado.",
           artworkCaption: "Alta Renascença Italiana",
           artworkTitle: "A Ressurreição de Nosso Senhor",
+          image: "../img/terco/gloriosos/1-ressurreicao.jpg",
           imagePlaceholder: "Imagem: Gloriosa • O Triunfo da Ressurreição"
         },
         {
@@ -424,6 +455,7 @@ window.OrantibusRosaryData = {
           guidance: "Eleve o coração às realidades do alto, pedindo a virtude da esperança em meio às peregrinações deste mundo.",
           artworkCaption: "Arte Sacra Clássica",
           artworkTitle: "A Ascensão do Senhor aos Céus",
+          image: "../img/terco/gloriosos/2-ascensao.jpg",
           imagePlaceholder: "Imagem: A Ascensão de Nosso Senhor Jesus Cristo aos Céus"
         },
         {
@@ -441,6 +473,7 @@ window.OrantibusRosaryData = {
           guidance: "Invoque o Espírito Santo sobre a Igreja, sobre sua família e sobre suas decisões diárias.",
           artworkCaption: "Arte Sacra de Pentecostes",
           artworkTitle: "A Vinda do Espírito Santo",
+          image: "../img/terco/gloriosos/3-pentecostes.jpg",
           imagePlaceholder: "Imagem: A Descida do Espírito Santo sobre Nossa Senhora e os Apóstolos"
         },
         {
@@ -458,6 +491,7 @@ window.OrantibusRosaryData = {
           guidance: "Peça a Nossa Senhora a graça de uma vida santa e de uma morte serena na amizade de Deus.",
           artworkCaption: "Arte Sacra Mariana",
           artworkTitle: "A Assunção da Virgem Maria",
+          image: "../img/terco/gloriosos/4-assuncao.png",
           imagePlaceholder: "Imagem: A Assunção de Nossa Senhora em Corpo e Alma ao Céu"
         },
         {
@@ -475,6 +509,7 @@ window.OrantibusRosaryData = {
           guidance: "Consagre sua vida à Rainha do Céu e da Terra, agradecendo todas as graças recebidas ao longo deste Terço.",
           artworkCaption: "Alta Renascença Italiana",
           artworkTitle: "A Coroação da Virgem Maria",
+          image: "../img/terco/gloriosos/5-coroacao.jpg",
           imagePlaceholder: "Imagem: A Coroação de Nossa Senhora como Rainha do Céu e da Terra"
         }
       ]

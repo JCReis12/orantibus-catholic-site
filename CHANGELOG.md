@@ -4,6 +4,51 @@ Todas as alterações realizadas durante a transformação do projeto inicial (*
 
 ---
 
+## [1.3.3] — 2026-12-07
+
+### Inserção das Imagens Definitivas — Mistérios Gloriosos
+- **`img/terco/gloriosos/`** *(adicionados)*:
+  - Salvas as 5 imagens definitivas dos Mistérios Gloriosos em alta qualidade (`1-ressurreicao.jpg`, `2-ascensao.jpg`, `3-pentecostes.jpg`, `4-assuncao.png` e `5-coroacao.jpg`), com remoção limpa das faixas laterais sólidas nas obras de Pentecostes e Assunção para exibição em tela cheia sem bordas.
+- **`js/rosario-data.js`** *(atualizado)*:
+  - Vinculada a propriedade `image` em todos os 5 Mistérios Gloriosos.
+
+---
+
+## [1.3.2] — 2026-12-07
+
+### Modal Editorial de Conclusão do Santo Terço
+- **`pages/terco-mariano-oracao.html`** e **`pages/terco-mariano-contemplativo.html`** *(atualizados)*:
+  - Adicionado o modal `#rosary-complete-modal` seguindo rigorosamente o padrão visual dos modais do portal (cabeçalho sólido `bg-primary`, caixa de citação em `bg-surface-container` com filete dourado lateral, rodapé sólido `bg-surface-container-low`, sem gradientes).
+  - Inclui opções para **Rezar Novamente**, **Outros Mistérios** e **Voltar ao Início**.
+- **`js/rosario-engine.js`** *(atualizado)*:
+  - Ao concluir o último passo do Terço (Sinal da Cruz final), exibe o modal de conclusão (`openCompletionModal`) em vez de reiniciar automaticamente, com suporte a `restartRosary()`, `closeCompletionModal()` e fechamento pela tecla `Esc`.
+
+---
+
+## [1.3.1] — 2026-12-07
+
+### Modo Tela Cheia Imersivo nas Telas de Meditação do Terço
+- **`pages/terco-mariano-oracao.html`** e **`pages/terco-mariano-contemplativo.html`** *(atualizados)*:
+  - Removido o cabeçalho fixo (`<header>`) e o espaçamento superior (`pt-20`), permitindo que a arte sacra ocupe **100% da viewport** durante a oração.
+  - Adicionado um botão flutuante discreto com ícone de casa (*Home*) no canto superior esquerdo (`top-4 left-4`) para retornar rapidamente à página inicial.
+  - Ajustado o painel lateral expansível (`#prayer-aside`) e seu backdrop para acompanhar toda a altura da tela (`top-0`).
+
+---
+
+## [1.3.0] — 2026-12-04
+
+### Bíblia Sagrada Ave Maria Interativa (Liturgia Diária)
+- **`img/home/biblia-ave-maria-capa.jpg`** *(adicionado)*:
+  - Salva a capa da Bíblia Sagrada Ave Maria (Edição de Estudos) com margens brancas recortadas para encadernação 3D sem bordas externas.
+- **`css/style.css`** *(atualizado)*:
+  - Criados os estilos completos da Bíblia interativa em 3D: estado fechado com capa de couro, bloco de folhas laterais e efeito de abertura (`rotateY`); estado aberto fiel à Bíblia Ave Maria com encadernação em couro marrom, dois fitilhos marcadores (vermelho e azul mariano), páginas duplas em papel creme com sombra côncava na dobra central, números de versículos sobrescritos, notas litúrgicas de rodapé, abas laterais recortadas e folha 3D animada para virada de página.
+- **`js/liturgia-service.js`** *(atualizado)*:
+  - Integrado o controlador interativo da Bíblia (`openBible`, `closeBible`, `selectBibleReading`, `nextBiblePage`, `prevBiblePage` e `buildBibleSpreads`) alimentado diretamente pelos dados reais da API Liturgia Diária v3, balanceando automaticamente cada leitura (1ª Leitura, Salmo, 2ª Leitura quando houver e Evangelho) nas páginas esquerda e direita.
+- **`index.html`** *(atualizado)*:
+  - Substituído o cartão estático de `#liturgia-diaria` pela Bíblia Ave Maria interativa, iniciando fechada e abrindo com transição suave ao clicar na capa ou no botão **Abrir a Bíblia**.
+
+---
+
 ## [1.2.7] — 2026-12-02
 
 ### Inserção das Imagens Definitivas — Lote 3 (Mistérios Gozosos)

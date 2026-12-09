@@ -6,18 +6,40 @@ window.OrantibusRosaryEngine = (function () {
 
   function buildSequence(groupData) {
     const groupAdjectiveLower = (groupData.shortName || "gozoso").toLowerCase();
+    const introLabels = ["Sinal da Cruz", "Oferecimento do Terço"];
+    const introImage = "../img/terco/santissima-trindade.jpg";
+    const introAlt = "Santíssima Trindade — Pai, Filho e Espírito Santo com os Santos";
     const steps = [
       {
         stageId: "sinal",
         stageIndex: 0,
         mysteryIndex: -1,
         isAnnouncement: false,
+        showOnScreen: true,
         prayerKey: "sinalDaCruz",
+        customImage: introImage,
+        customAlt: introAlt,
         pillPrompt: "Faça o Sinal da Cruz",
         asideTitle: "Sinal da Santa Cruz",
-        asideSubtitle: "Orações Iniciais",
-        dotsLabels: ["Sinal da Cruz"],
+        asideSubtitle: "Orações Iniciais • 1 de 2",
+        dotsLabels: introLabels,
         dotIndex: 0,
+        nextLabel: "Avançar"
+      },
+      {
+        stageId: "sinal",
+        stageIndex: 0,
+        mysteryIndex: -1,
+        isAnnouncement: false,
+        showOnScreen: true,
+        prayerKey: "oferecimento",
+        customImage: introImage,
+        customAlt: introAlt,
+        pillPrompt: "Reze o Oferecimento do Terço",
+        asideTitle: "Oferecimento do Terço",
+        asideSubtitle: "Orações Iniciais • 2 de 2",
+        dotsLabels: introLabels,
+        dotIndex: 1,
         nextLabel: "Avançar"
       },
       {
@@ -25,10 +47,13 @@ window.OrantibusRosaryEngine = (function () {
         stageIndex: 1,
         mysteryIndex: -1,
         isAnnouncement: false,
+        showOnScreen: true,
         prayerKey: "credo",
+        customImage: introImage,
+        customAlt: introAlt,
         pillPrompt: "Reze o Credo",
         asideTitle: "Símbolo dos Apóstolos (Credo)",
-        asideSubtitle: "Orações Iniciais",
+        asideSubtitle: "Profissão de Fé",
         dotsLabels: ["Credo"],
         dotIndex: 0,
         nextLabel: "Avançar"
@@ -88,7 +113,7 @@ window.OrantibusRosaryEngine = (function () {
       nextLabel: "Ir ao 1º Mistério"
     });
 
-    // 5 Mistérios: Tela de Anúncio + Pai-Nosso + 10 Ave-Marias + Glória & Jaculatória
+    // 5 Mistérios: Tela de Anúncio + Pai-Nosso + 10 Ave-Marias + Glória ao Pai + Ó meu Jesus
     const decadeDotLabels = [
       "Pai-Nosso",
       "1ª Ave-Maria",
@@ -101,7 +126,8 @@ window.OrantibusRosaryEngine = (function () {
       "8ª Ave-Maria",
       "9ª Ave-Maria",
       "10ª Ave-Maria",
-      "Glória ao Pai e Ó meu Jesus"
+      "Glória ao Pai",
+      "Ó meu Jesus"
     ];
 
     groupData.mysteries.forEach((m, idx) => {
@@ -134,7 +160,7 @@ window.OrantibusRosaryEngine = (function () {
         prayerKey: "paiNosso",
         pillPrompt: "Reze um Pai-Nosso",
         asideTitle: `Pai-Nosso • ${m.roman} Mistério`,
-        asideSubtitle: `${m.ordinal} • Conta 1 de 12`,
+        asideSubtitle: `${m.ordinal} • Conta 1 de 13`,
         dotsLabels: decadeDotLabels,
         dotIndex: 0,
         nextLabel: "Avançar"
@@ -157,35 +183,72 @@ window.OrantibusRosaryEngine = (function () {
         });
       }
 
-      // 4. Glória ao Pai & Jaculatória de Fátima
+      // 4. Glória ao Pai
       steps.push({
         stageId: `misterio-${idx + 1}`,
         stageIndex,
         mysteryIndex: idx,
         isAnnouncement: false,
-        prayerKey: "gloria",
+        prayerKey: "gloriaSimples",
         pillPrompt: "Reze o Glória ao Pai",
-        asideTitle: `Glória & Jaculatória • ${m.roman} Mistério`,
-        asideSubtitle: `${m.ordinal} • Encerramento da Dezena`,
+        asideTitle: `Glória ao Pai • ${m.roman} Mistério`,
+        asideSubtitle: `${m.ordinal} • Glória ao Pai`,
         dotsLabels: decadeDotLabels,
         dotIndex: 11,
-        nextLabel: idx < 4 ? `Ir ao ${idx + 2}º Mistério` : "Ir à Salve Rainha"
+        nextLabel: "Avançar"
+      });
+
+      // 5. Ó meu Jesus (Jaculatória de Fátima)
+      steps.push({
+        stageId: `misterio-${idx + 1}`,
+        stageIndex,
+        mysteryIndex: idx,
+        isAnnouncement: false,
+        prayerKey: "oMeuJesus",
+        pillPrompt: "Reze: Ó meu Jesus",
+        asideTitle: `Ó meu Jesus • ${m.roman} Mistério`,
+        asideSubtitle: `${m.ordinal} • Jaculatória de Fátima`,
+        dotsLabels: decadeDotLabels,
+        dotIndex: 12,
+        nextLabel: idx < 4 ? `Ir ao ${idx + 2}º Mistério` : "Ir ao Agradecimento"
       });
     });
 
-    // Encerramento: Salve Rainha + Sinal da Cruz
-    const closingLabels = ["Salve Rainha", "Sinal da Cruz Final"];
+    // Encerramento: Agradecimento + Salve Rainha + Sinal da Cruz (sempre com a obra da Coroação de Nossa Senhora)
+    const closingLabels = ["Agradecimento", "Salve Rainha", "Sinal da Cruz Final"];
+    const salveRainhaImage = "../img/terco/gloriosos/5-coroacao.jpg";
+    const salveRainhaAlt = "Salve Rainha — A Coroação de Nossa Senhora como Rainha do Céu e da Terra";
+
+    steps.push({
+      stageId: "salve",
+      stageIndex: 8,
+      mysteryIndex: 4,
+      isAnnouncement: false,
+      showOnScreen: true,
+      prayerKey: "agradecimento",
+      customImage: salveRainhaImage,
+      customAlt: salveRainhaAlt,
+      pillPrompt: "Reze o Agradecimento",
+      asideTitle: "Agradecimento (Infinitas Graças)",
+      asideSubtitle: "Encerramento do Terço • 1 de 3",
+      dotsLabels: closingLabels,
+      dotIndex: 0,
+      nextLabel: "Ir à Salve Rainha"
+    });
+
     steps.push({
       stageId: "salve",
       stageIndex: 8,
       mysteryIndex: 4,
       isAnnouncement: false,
       prayerKey: "salveRainha",
+      customImage: salveRainhaImage,
+      customAlt: salveRainhaAlt,
       pillPrompt: "Reze a Salve Rainha",
       asideTitle: "Salve Rainha",
-      asideSubtitle: "Encerramento do Terço • 1 de 2",
+      asideSubtitle: "Encerramento do Terço • 2 de 3",
       dotsLabels: closingLabels,
-      dotIndex: 0,
+      dotIndex: 1,
       nextLabel: "Avançar"
     });
 
@@ -195,11 +258,13 @@ window.OrantibusRosaryEngine = (function () {
       mysteryIndex: 4,
       isAnnouncement: false,
       prayerKey: "sinalDaCruz",
+      customImage: salveRainhaImage,
+      customAlt: salveRainhaAlt,
       pillPrompt: "Faça o Sinal da Cruz",
       asideTitle: "Sinal da Santa Cruz",
-      asideSubtitle: "Encerramento do Terço • 2 de 2",
+      asideSubtitle: "Encerramento do Terço • 3 de 3",
       dotsLabels: closingLabels,
-      dotIndex: 1,
+      dotIndex: 2,
       nextLabel: "Concluir Terço"
     });
 
@@ -252,7 +317,7 @@ window.OrantibusRosaryEngine = (function () {
       container.innerHTML = "";
       if (!step.dotsLabels || step.dotsLabels.length === 0) return;
 
-      const isDecade = step.dotsLabels.length === 12;
+      const isDecade = step.dotsLabels.length === 13;
 
       step.dotsLabels.forEach((label, idx) => {
         const btn = document.createElement("button");
@@ -319,8 +384,8 @@ window.OrantibusRosaryEngine = (function () {
       // Imagem sacra de fundo ou marcador descritivo (limpo, protagonista)
       const imgEl = document.getElementById("mystery-artwork");
       const placeholderEl = document.getElementById("mystery-artwork-placeholder");
-      const targetImgSrc = mystery ? mystery.image : groupData.coverImage;
-      const targetImgAlt = mystery ? mystery.title : groupData.name;
+      const targetImgSrc = step.customImage || (mystery ? mystery.image : groupData.coverImage);
+      const targetImgAlt = step.customAlt || (mystery ? mystery.title : groupData.name);
       if (imgEl && targetImgSrc) {
         imgEl.classList.remove("hidden");
         if (placeholderEl) placeholderEl.classList.add("hidden");
@@ -346,11 +411,12 @@ window.OrantibusRosaryEngine = (function () {
         : groupData.coverPlaceholder || `Imagem dos ${groupData.name}`;
       if (artworkLabelEl) {
         artworkLabelEl.textContent = targetPlaceholder;
-        artworkLabelEl.classList.toggle("opacity-0", Boolean(step.isAnnouncement));
+        artworkLabelEl.classList.toggle("opacity-0", Boolean(step.isAnnouncement || step.showOnScreen));
       }
 
       // Alternância entre Tela de Anúncio do Mistério vs Tela de Oração/Contas
       const announcementOverlay = document.getElementById("mystery-announcement-overlay");
+      const centerPrayerOverlay = document.getElementById("center-prayer-overlay");
       const topBeadBar = document.getElementById("top-bead-bar");
       const topGradient = document.getElementById("top-subtle-gradient");
 
@@ -358,6 +424,10 @@ window.OrantibusRosaryEngine = (function () {
         if (announcementOverlay) {
           announcementOverlay.classList.remove("hidden");
           announcementOverlay.classList.add("flex");
+        }
+        if (centerPrayerOverlay) {
+          centerPrayerOverlay.classList.add("hidden");
+          centerPrayerOverlay.classList.remove("flex");
         }
         if (topBeadBar) topBeadBar.classList.add("hidden");
         if (topGradient) topGradient.classList.add("opacity-0");
@@ -374,6 +444,20 @@ window.OrantibusRosaryEngine = (function () {
 
         setText("top-prayer-pill", step.pillPrompt);
         renderDots(step);
+
+        // Exibe a oração diretamente na frente da tela nas etapas iniciais e no Agradecimento
+        if (centerPrayerOverlay) {
+          if (step.showOnScreen && prayer) {
+            centerPrayerOverlay.classList.remove("hidden");
+            centerPrayerOverlay.classList.add("flex");
+            setText("center-prayer-label", prayer.titlePt || step.asideTitle);
+            setHTML("center-prayer-part1", (prayer.part1Pt || "").replace(/text-primary/g, "text-secondary-fixed"));
+            setHTML("center-prayer-part2", (prayer.part2Pt || "").replace(/text-primary/g, "text-secondary-fixed"));
+          } else {
+            centerPrayerOverlay.classList.add("hidden");
+            centerPrayerOverlay.classList.remove("flex");
+          }
+        }
       }
 
       // Conteúdo do Aside Lateral (Oração Escrita)
@@ -463,9 +547,11 @@ window.OrantibusRosaryEngine = (function () {
           const counterTxt =
             step.prayerKey === "paiNosso"
               ? "Pai-Nosso"
-              : step.prayerKey === "gloria"
+              : step.prayerKey === "gloriaSimples" || step.prayerKey === "gloria"
                 ? "Glória"
-                : `${step.dotIndex}/10`;
+                : step.prayerKey === "oMeuJesus"
+                  ? "Ó meu Jesus"
+                  : `${step.dotIndex}/10`;
           stagePillBottom.textContent = `${mystery.roman} Mistério · ${counterTxt}`;
         } else {
           stagePillBottom.textContent = step.asideTitle;
@@ -473,16 +559,41 @@ window.OrantibusRosaryEngine = (function () {
       }
     }
 
+    let isCompletionOpen = false;
+
+    function openCompletionModal() {
+      const modal = document.getElementById("rosary-complete-modal");
+      if (!modal) return;
+      if (isAsideOpen) togglePrayerAside(false);
+      setText("rosary-complete-group", groupData.name);
+      if (groupData.latinSubtitle) {
+        setText("rosary-complete-subtitle", groupData.latinSubtitle);
+      }
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      isCompletionOpen = true;
+    }
+
+    function closeCompletionModal() {
+      const modal = document.getElementById("rosary-complete-modal");
+      if (!modal) return;
+      modal.classList.remove("flex");
+      modal.classList.add("hidden");
+      isCompletionOpen = false;
+    }
+
+    function restartRosary() {
+      closeCompletionModal();
+      currentStepIndex = 0;
+      render();
+    }
+
     function advanceBead() {
       if (currentStepIndex < sequence.length - 1) {
         currentStepIndex++;
         render();
       } else {
-        if (window.OrantibusShared) {
-          window.OrantibusShared.showToast("Santo Terço concluído! Que Nossa Senhora interceda por vós.");
-        }
-        currentStepIndex = 0;
-        render();
+        openCompletionModal();
       }
     }
 
@@ -548,14 +659,23 @@ window.OrantibusRosaryEngine = (function () {
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
+      if (e.key === "Escape") {
+        if (isCompletionOpen) {
+          closeCompletionModal();
+        } else if (isAsideOpen) {
+          togglePrayerAside(false);
+        }
+        return;
+      }
+
+      if (isCompletionOpen) return;
+
       if (e.key === "ArrowRight") {
         e.preventDefault();
         advanceBead();
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         prevBead();
-      } else if (e.key === "Escape" && isAsideOpen) {
-        togglePrayerAside(false);
       } else if (e.key === "o" || e.key === "O") {
         togglePrayerAside();
       }
@@ -568,6 +688,9 @@ window.OrantibusRosaryEngine = (function () {
     window.jumpToStage = jumpToStage;
     window.togglePrayerAside = togglePrayerAside;
     window.toggleLanguage = toggleLanguage;
+    window.openCompletionModal = openCompletionModal;
+    window.closeCompletionModal = closeCompletionModal;
+    window.restartRosary = restartRosary;
 
     updateAsideVisibility();
     render();

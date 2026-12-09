@@ -233,3 +233,419 @@
   z-index: 20;
   filter: drop-shadow(0 2px 3px rgba(32, 20, 2, 0.38));
 }
+
+/* ==========================================================================
+ * BÍBLIA SAGRADA AVE MARIA INTERATIVA (LITURGIA DIÁRIA)
+ * ========================================================================== */
+
+.bible-stage {
+  perspective: 2200px;
+}
+
+/* --- ESTADO FECHADO: CAPA DE COURO 3D --- */
+.bible-closed-book {
+  position: relative;
+  width: 268px;
+  aspect-ratio: 326 / 430;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .bible-closed-book {
+    width: 300px;
+  }
+}
+
+.bible-closed-book:hover {
+  transform: translateY(-6px) rotateY(-8deg);
+}
+
+.bible-closed-book:hover .bible-cover-front {
+  transform: rotateY(-12deg);
+}
+
+/* Bloco de folhas douradas/creme visível na lateral direita do livro fechado */
+.bible-closed-pages {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  right: -13px;
+  width: 18px;
+  border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #f5ecd4 0px,
+    #f5ecd4 1.5px,
+    #d7c6a0 1.5px,
+    #d7c6a0 3px
+  );
+  box-shadow:
+    inset 3px 0 6px rgba(64, 34, 12, 0.35),
+    4px 10px 22px rgba(28, 16, 6, 0.25);
+  transform: translateZ(-2px);
+}
+
+/* Contracapa traseira em couro escuro */
+.bible-cover-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 14px 14px 4px;
+  background: linear-gradient(135deg, #5e2c15 0%, #3d1a0b 100%);
+  transform: translateZ(-12px) translateX(6px);
+  box-shadow:
+    0 28px 50px -12px rgba(24, 12, 4, 0.42),
+    0 12px 24px -8px rgba(0, 37, 75, 0.16);
+}
+
+/* Capa frontal real da Bíblia Ave Maria */
+.bible-cover-front {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px 14px 14px 4px;
+  overflow: hidden;
+  transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.32, 0.04, 0.18, 1), opacity 0.45s ease;
+  box-shadow:
+    inset 14px 0 20px -8px rgba(28, 10, 2, 0.6),
+    inset -2px 0 4px rgba(255, 224, 185, 0.25),
+    0 12px 28px rgba(34, 16, 6, 0.32);
+}
+
+.bible-cover-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 240, 210, 0.16) 0%,
+    transparent 35%,
+    transparent 75%,
+    rgba(25, 10, 2, 0.22) 100%
+  );
+  pointer-events: none;
+}
+
+/* Animação de abertura da capa */
+.bible-closed-book.is-opening .bible-cover-front {
+  transform: rotateY(-155deg);
+  opacity: 0.2;
+}
+
+.bible-closed-book.is-opening {
+  transform: scale(1.04);
+  opacity: 0;
+  transition: transform 0.55s ease, opacity 0.5s ease 0.15s;
+}
+
+/* --- ESTADO ABERTO: BÍBLIA AVE MARIA ABERTA --- */
+.bible-open-shell {
+  opacity: 0;
+  transform: scale(0.95) translateY(10px);
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bible-open-shell.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Encadernação externa em couro marrom escuro */
+.bible-leather-binding {
+  position: relative;
+  border-radius: 14px;
+  padding: 10px 12px 13px 12px;
+  background: linear-gradient(
+    90deg,
+    #522411 0%,
+    #6b341b 12%,
+    #4c2110 49%,
+    #361508 50%,
+    #4c2110 51%,
+    #6b341b 88%,
+    #522411 100%
+  );
+  box-shadow:
+    0 30px 65px -16px rgba(26, 13, 5, 0.38),
+    0 12px 26px -8px rgba(0, 37, 75, 0.16),
+    inset 0 1px 0 rgba(255, 224, 185, 0.28),
+    inset 0 -2px 5px rgba(22, 8, 2, 0.65);
+}
+
+@media (min-width: 768px) {
+  .bible-leather-binding {
+    padding: 12px 16px 15px 16px;
+  }
+}
+
+/* Fitilhos marcadores (vermelho e azul mariano) na base da lombada central */
+.bible-ribbon {
+  position: absolute;
+  bottom: -34px;
+  left: 50%;
+  width: 11px;
+  height: 44px;
+  z-index: 5;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
+}
+
+.bible-ribbon-red {
+  background: linear-gradient(180deg, #74141a 0%, #9b2229 65%, #7c171d 100%);
+  transform: translateX(-14px) rotate(13deg);
+}
+
+.bible-ribbon-blue {
+  background: linear-gradient(180deg, #102d57 0%, #1b4480 65%, #12315e 100%);
+  transform: translateX(3px) rotate(-11deg);
+}
+
+/* Bloco de páginas abertas com proporção paisagem clássica de Bíblia aberta */
+.bible-paper-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: #fbf5e6;
+  border-radius: 6px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 7px 0 0 #ebe0c5,
+    inset -7px 0 0 #ebe0c5,
+    inset 8px 0 0 rgba(120, 90, 48, 0.22),
+    inset -8px 0 0 rgba(120, 90, 48, 0.22),
+    0 2px 6px rgba(32, 16, 6, 0.35);
+}
+
+@media (min-width: 1024px) {
+  .bible-paper-spread {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: 560px;
+  }
+}
+
+/* Página esquerda e direita com papel creme liso e sombreamento côncavo apenas na dobra central */
+.bible-page {
+  position: relative;
+  padding: 20px 24px 18px 24px;
+  background-color: #fbf5e6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 0;
+}
+
+.bible-page-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+@media (min-width: 1024px) {
+  .bible-page-left {
+    padding: 22px 28px 18px 30px;
+    background-image:
+      linear-gradient(
+        to left,
+        rgba(64, 38, 14, 0.18) 0%,
+        rgba(64, 38, 14, 0.07) 14px,
+        rgba(64, 38, 14, 0.02) 32px,
+        transparent 54px
+      ),
+      linear-gradient(
+        to right,
+        rgba(140, 106, 56, 0.12) 0%,
+        transparent 16px
+      );
+    background-repeat: no-repeat;
+    border-right: 1px solid rgba(92, 62, 28, 0.18);
+  }
+
+  .bible-page-right {
+    padding: 22px 30px 18px 28px;
+    background-image:
+      linear-gradient(
+        to right,
+        rgba(64, 38, 14, 0.20) 0%,
+        rgba(64, 38, 14, 0.07) 16px,
+        rgba(64, 38, 14, 0.02) 34px,
+        transparent 56px
+      ),
+      linear-gradient(
+        to left,
+        rgba(140, 106, 56, 0.12) 0%,
+        transparent 16px
+      );
+    background-repeat: no-repeat;
+  }
+}
+
+/* Números de versículos estilo Bíblia Ave Maria */
+.bible-verse-num {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72em;
+  font-weight: 700;
+  color: #7c4d1e;
+  margin-right: 2px;
+  vertical-align: super;
+  line-height: 0;
+}
+
+/* Texto bíblico serifado editorial proporcional ao livro aberto */
+.bible-scripture-text {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 15.5px;
+  line-height: 1.54;
+  color: #261d14;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Nota litúrgica / Coleta no rodapé (estilo notas de estudo da Bíblia Ave Maria) */
+.bible-study-note {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(118, 90, 24, 0.28);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 13.5px;
+  line-height: 1.44;
+  color: #4b3d2e;
+}
+
+/* Abas laterais tipo índice recortado da Bíblia Ave Maria */
+.bible-index-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(118, 90, 24, 0.20);
+  color: #43474f;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.bible-index-tab:hover {
+  border-color: rgba(118, 90, 24, 0.55);
+  background: #fdfaf2;
+  color: #00254b;
+  transform: translateX(3px);
+}
+
+.bible-index-tab.is-active {
+  background: #2f1b10;
+  border-color: #765a18;
+  color: #ffdf9e;
+  box-shadow: 0 6px 16px -4px rgba(47, 27, 16, 0.35);
+}
+
+.bible-index-notch {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #2b211a;
+  color: #f6e1a4;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+
+.bible-index-tab.is-active .bible-index-notch {
+  background: #c69a3f;
+  color: #24140a;
+}
+
+/* Folha 3D animada durante a virada de página */
+.bible-turn-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  background: linear-gradient(
+    to right,
+    #e9dcc0 0%,
+    #fbf5e6 14%,
+    #fdf9ee 78%,
+    #eadcc0 100%
+  );
+  box-shadow: -8px 0 24px rgba(32, 18, 6, 0.25);
+  border-left: 1px solid rgba(102, 72, 34, 0.22);
+}
+
+@media (max-width: 1023px) {
+  .bible-turn-leaf {
+    left: 0;
+    width: 100%;
+    transform-origin: left center;
+  }
+}
+
+.bible-turn-leaf.turning-next {
+  animation: bibleTurnNext 0.62s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+}
+
+.bible-turn-leaf.turning-prev {
+  animation: bibleTurnPrev 0.62s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+}
+
+@keyframes bibleTurnNext {
+  0% {
+    opacity: 0.96;
+    transform: rotateY(0deg);
+    box-shadow: -4px 0 14px rgba(32, 18, 6, 0.16);
+  }
+  45% {
+    opacity: 1;
+    box-shadow: -18px 0 36px rgba(32, 18, 6, 0.34);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-180deg);
+    box-shadow: 8px 0 18px rgba(32, 18, 6, 0.12);
+  }
+}
+
+@keyframes bibleTurnPrev {
+  0% {
+    opacity: 0.96;
+    transform: rotateY(-180deg);
+    box-shadow: 8px 0 18px rgba(32, 18, 6, 0.16);
+  }
+  55% {
+    opacity: 1;
+    box-shadow: -18px 0 36px rgba(32, 18, 6, 0.34);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(0deg);
+    box-shadow: -4px 0 12px rgba(32, 18, 6, 0.12);
+  }
+}
+
+/* Fade sutil do conteúdo ao trocar de folha */
+.bible-page-content-fade {
+  transition: opacity 0.22s ease;
+}
+
+.bible-page-content-fade.is-fading {
+  opacity: 0.15;
+}
