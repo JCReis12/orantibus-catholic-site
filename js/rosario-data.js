@@ -337,6 +337,7 @@ window.OrantibusRosaryData = {
           guidance: "Una suas dores e angústias à oração de Cristo no Getsêmani, dizendo com Ele: faça-se a Vossa vontade.",
           artworkCaption: "Arte Sacra Renascentista",
           artworkTitle: "Agonia de Cristo no Getsêmani",
+          image: "../img/terco/dolorosos/1-agonia.png",
           imagePlaceholder: "Imagem: Dolorosa • A Paixão e Redenção"
         },
         {
