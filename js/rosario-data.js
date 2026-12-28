@@ -493,6 +493,7 @@ window.OrantibusRosaryData = {
           artworkCaption: "Arte Sacra Mariana",
           artworkTitle: "A Assunção da Virgem Maria",
           image: "../img/terco/gloriosos/4-assuncao.png",
+          imagePosition: "50% 0%",
           imagePlaceholder: "Imagem: A Assunção de Nossa Senhora em Corpo e Alma ao Céu"
         },
         {
