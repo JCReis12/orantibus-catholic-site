@@ -386,9 +386,12 @@ window.OrantibusRosaryEngine = (function () {
       const placeholderEl = document.getElementById("mystery-artwork-placeholder");
       const targetImgSrc = step.customImage || (mystery ? mystery.image : groupData.coverImage);
       const targetImgAlt = step.customAlt || (mystery ? mystery.title : groupData.name);
+      const targetImgPosition =
+        step.customImagePosition || (mystery && mystery.imagePosition) || "50% 50%";
       if (imgEl && targetImgSrc) {
         imgEl.classList.remove("hidden");
         if (placeholderEl) placeholderEl.classList.add("hidden");
+        imgEl.style.objectPosition = targetImgPosition;
         if (imgEl.getAttribute("src") !== targetImgSrc) {
           imgEl.style.opacity = "0.75";
           imgEl.setAttribute("src", targetImgSrc);
